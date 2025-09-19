@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Royal Jaipur Experience - Travel.com</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Base Styles */
+    :root {
+      --primary: #B38B6D;
+      --primary-dark: #8B5A2B;
+      --secondary: #D4AF37;
+      --dark: #3D2B1F;
+      --light: #FFF8E1;
+      --accent: #C19A6B;
+      --royal: #800020;
+    }
+    
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+      color: #333;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--royal);
+    }
+    
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 0;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      overflow: hidden;
+      animation: fadeSlideUp 0.8s ease forwards;
+      position: relative;
+      border: 1px solid rgba(179, 139, 109, 0.3);
+    }
+    
+    .package-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .package-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"><path d="M0,0 L100,100 M100,0 L0,100"></path></svg>');
+      opacity: 0.3;
+    }
+    
+    h1 {
+      font-size: 2.8rem;
+      margin: 0 0 10px;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      position: relative;
+      color: white;
+    }
+    
+    .tagline {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      margin-bottom: 20px;
+      position: relative;
+      font-style: italic;
+    }
+    
+    .price-tag {
+      background: var(--secondary);
+      color: var(--dark);
+      display: inline-block;
+      padding: 8px 25px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+      position: relative;
+      transform: translateY(0);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      z-index: 2;
+    }
+    
+    .price-tag:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+    }
+    
+    /* Royal Carousel */
+    .carousel-container {
+      perspective: 1000px;
+      padding: 40px;
+      position: relative;
+    }
+    
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      transform-style: preserve-3d;
+      transition: transform 0.5s ease;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 1px solid rgba(179, 139, 109, 0.3);
+    }
+    
+    .carousel-item {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transition: all 0.5s ease;
+      backface-visibility: hidden;
+    }
+    
+    .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .carousel-item:hover img {
+      transform: scale(1.05);
+    }
+    
+    .carousel-item.active {
+      transform: translateZ(0);
+      z-index: 10;
+    }
+    
+    .carousel-item.prev {
+      transform: translateX(-30%) scale(0.9) translateZ(-100px);
+      opacity: 0.7;
+      z-index: 5;
+    }
+    
+    .carousel-item.next {
+      transform: translateX(30%) scale(0.9) translateZ(-100px);
+      opacity: 0.7;
+      z-index: 5;
+    }
+    
+    .carousel-controls {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      padding: 0 20px;
+      z-index: 20;
+    }
+    
+    .carousel-control {
+      background: rgba(255,255,255,0.8);
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      color: var(--primary-dark);
+    }
+    
+    .carousel-control:hover {
+      background: white;
+      transform: scale(1.1);
+      color: var(--primary-dark);
+    }
+    
+    .carousel-indicators {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    
+    .indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ddd;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .indicator.active {
+      background: var(--primary-dark);
+      transform: scale(1.2);
+    }
+    
+    /* Jaipur Highlights */
+    .jaipur-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 30px 40px;
+      background: linear-gradient(135deg, #FFF8E1 0%, #FFE0B2 100%);
+    }
+    
+    .highlight-card {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      text-align: center;
+      border-top: 4px solid var(--secondary);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .highlight-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none" opacity="0.05"><path d="M0,0 L100,100 M100,0 L0,100" stroke="%23B38B6D" stroke-width="1"></path></svg>');
+    }
+    
+    .highlight-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+    
+    .highlight-icon {
+      font-size: 2.5rem;
+      color: var(--royal);
+      margin-bottom: 15px;
+    }
+    
+    .highlight-title {
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    /* Royal Tabs */
+    .tabs-container {
+      padding: 0 40px;
+    }
+    
+    .tabs {
+      display: flex;
+      margin-bottom: 0;
+      position: relative;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .tabs button {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 18px 0;
+      cursor: pointer;
+      font-weight: 600;
+      color: #777;
+      position: relative;
+      transition: all 0.3s ease;
+      font-size: 1.1rem;
+    }
+    
+    .tabs button i {
+      margin-right: 8px;
+    }
+    
+    .tabs button.active {
+      color: var(--royal);
+    }
+    
+    .tabs button::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--royal);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.3s ease;
+    }
+    
+    .tabs button.active::after {
+      transform: scaleX(1);
+    }
+    
+    .tabs button:hover:not(.active) {
+      color: var(--royal);
+    }
+    
+    /* Tab Content */
+    .tab-content-container {
+      padding: 30px 40px;
+      background: #FFF8E1;
+      border-radius: 0 0 8px 8px;
+    }
+    
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    /* Royal Timeline */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 20px;
+      height: 100%;
+      width: 4px;
+      background: var(--royal);
+      border-radius: 2px;
+    }
+    
+    .timeline-item {
+      position: relative;
+      padding-left: 50px;
+      margin-bottom: 30px;
+    }
+    
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+    
+    .timeline-dot {
+      position: absolute;
+      left: 12px;
+      top: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: white;
+      border: 4px solid var(--royal);
+      z-index: 2;
+    }
+    
+    .timeline-content {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      border-left: 4px solid var(--secondary);
+    }
+    
+    .timeline-content:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+    
+    .timeline-day {
+      font-weight: 700;
+      color: var(--royal);
+      margin-bottom: 8px;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .timeline-desc {
+      color: #555;
+    }
+    
+    /* Inclusions Grid */
+    .inclusions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .inclusion-card {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      border-top: 4px solid var(--secondary);
+    }
+    
+    .inclusion-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+    
+    .inclusion-icon {
+      font-size: 2.5rem;
+      color: var(--royal);
+      margin-bottom: 15px;
+    }
+    
+    /* Reviews Cards */
+    .reviews-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+    
+    .review-card {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      position: relative;
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--secondary);
+    }
+    
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+    
+    .review-card::before {
+      content: "";
+      font-family: Georgia, serif;
+      font-size: 5rem;
+      color: rgba(179, 139, 109, 0.1);
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      line-height: 1;
+    }
+    
+    .review-author {
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 5px;
+    }
+    
+    .review-rating {
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+    
+    .review-text {
+      font-style: italic;
+      color: #555;
+    }
+    
+    /* CTA Buttons */
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #FFF8E1 0%, #FFE0B2 100%);
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 15px 35px;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      font-size: 1.1rem;
+    }
+    
+    .btn-back {
+      background: white;
+      color: var(--royal);
+      border: 2px solid var(--royal);
+    }
+    
+    .btn-back:hover {
+      background: var(--royal);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(128, 0, 32, 0.3);
+    }
+    
+    .btn-book {
+      background: linear-gradient(135deg, var(--royal) 0%, #600018 100%);
+      color: white;
+    }
+    
+    .btn-book:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(128, 0, 32, 0.4);
+      background: linear-gradient(135deg, #600018 0%, var(--royal) 100%);
+    }
+    
+    .btn i {
+      margin-right: 10px;
+    }
+    
+    /* Floating Booking Widget */
+    .floating-widget {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: white;
+      border-radius: 50px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      z-index: 100;
+      transform: translateY(20px);
+      opacity: 0;
+      animation: floatUp 0.5s ease 0.5s forwards;
+      border: 1px solid rgba(179, 139, 109, 0.3);
+    }
+    
+    .floating-price {
+      font-weight: 700;
+      color: var(--royal);
+      margin-right: 15px;
+      font-size: 1.2rem;
+    }
+    
+    .floating-btn {
+      background: linear-gradient(135deg, var(--secondary) 0%, #C19A6B 100%);
+      color: var(--dark);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .floating-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+    }
+    
+    /* Animations */
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+    
+    @keyframes floatUp {
+      0% {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        margin: 20px 10px;
+        border-radius: 8px;
+      }
+      
+      .package-header {
+        padding: 30px 20px;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .carousel-container {
+        padding: 20px;
+      }
+      
+      .carousel {
+        height: 300px;
+      }
+      
+      .jaipur-highlights {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      
+      .tabs-container, .tab-content-container {
+        padding: 20px;
+      }
+      
+      .tabs {
+        flex-wrap: wrap;
+      }
+      
+      .tabs button {
+        flex: 1 0 50%;
+        padding: 12px 0;
+        font-size: 1rem;
+      }
+      
+      .cta-buttons {
+        padding: 30px 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container package-details" role="main">
+    <div class="package-header">
+      <h1>Royal Jaipur Experience</h1>
+      <p class="tagline">Discover the Pink City's regal heritage, vibrant culture, and architectural wonders</p>
+      <div class="price-tag">
+        <span class="price">₹8,999</span>
+        <span class="per-person">/person</span>
+      </div>
+    </div>
+
+    <!-- Royal Carousel -->
+    <div class="carousel-container">
+      <div class="carousel">
+        <div class="carousel-item active">
+          <img src="images/jaipur-1.avif" alt="Hawa Mahal, Jaipur">
+        </div>
+        <div class="carousel-item">
+          <img src="images/jaipur-2.jpg" alt="Amber Fort">
+        </div>
+        <div class="carousel-item">
+          <img src="images/jaipur-3.jpg" alt="City Palace">
+        </div>
+        <div class="carousel-item">
+          <img src="images/jaipur-4.jpg" alt="Jantar Mantar">
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-control" id="prev" aria-label="Previous Image">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-control" id="next" aria-label="Next Image">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+      <div class="carousel-indicators">
+        <div class="indicator active"></div>
+        <div class="indicator"></div>
+        <div class="indicator"></div>
+        <div class="indicator"></div>
+      </div>
+    </div>
+
+    <!-- Jaipur Highlights -->
+    <div class="jaipur-highlights">
+      <div class="highlight-card">
+        <div class="highlight-icon">
+          <i class="fas fa-fort-awesome"></i>
+        </div>
+        <h3 class="highlight-title">Majestic Forts</h3>
+        <p>Explore Amber Fort, Nahargarh Fort, and Jaigarh Fort with guided tours</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">
+          <i class="fas fa-utensils"></i>
+        </div>
+        <h3 class="highlight-title">Rajasthani Cuisine</h3>
+        <p>Authentic dining experiences including Dal Baati Churma and Laal Maas</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">
+          <i class="fas fa-shopping-bag"></i>
+        </div>
+        <h3 class="highlight-title">Bazaars</h3>
+        <p>Shop for handicrafts, jewelry, and textiles at Johari and Bapu Bazaars</p>
+      </div>
+      <div class="highlight-card">
+        <div class="highlight-icon">
+          <i class="fas fa-elephant"></i>
+        </div>
+        <h3 class="highlight-title">Cultural Experiences</h3>
+        <p>Elephant rides, puppet shows, and traditional folk performances</p>
+      </div>
+    </div>
+
+    <!-- Royal Tabs -->
+    <div class="tabs-container">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="overview" id="tab-overview">
+          <i class="fas fa-binoculars"></i> Overview
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="itinerary" id="tab-itinerary">
+          <i class="fas fa-route"></i> Itinerary
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="inclusions" id="tab-inclusions">
+          <i class="fas fa-check-circle"></i> Inclusions
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="reviews" id="tab-reviews">
+          <i class="fas fa-star"></i> Reviews
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab Contents -->
+    <div class="tab-content-container">
+      <div id="overview" class="tab-content active" role="tabpanel" aria-labelledby="tab-overview">
+        <p>Experience the royal grandeur of Jaipur, the Pink City, with our carefully curated 4-day heritage tour. This package offers an immersive journey through Jaipur's rich history, magnificent architecture, and vibrant culture.</p>
+        
+        <p>Highlights include:</p>
+        <ul>
+          <li>Guided tours of UNESCO World Heritage Sites</li>
+          <li>Stay in a heritage haveli or palace hotel</li>
+          <li>Authentic Rajasthani dining experiences</li>
+          <li>Elephant ride at Amber Fort (optional)</li>
+          <li>Evening light and sound show at Amber Fort</li>
+          <li>Exclusive access to lesser-known heritage sites</li>
+          <li>Traditional puppet show and folk dance performance</li>
+        </ul>
+        
+        <p>Perfect for history lovers, architecture enthusiasts, and anyone wanting to experience Rajasthan's royal legacy.</p>
+      </div>
+
+      <div id="itinerary" class="tab-content" role="tabpanel" aria-labelledby="tab-itinerary">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-day">Day 1: Arrival & Pink City Tour</div>
+              <div class="timeline-desc">
+                <p>Arrive and check into your heritage accommodation. Afternoon tour of Hawa Mahal, City Palace, and Jantar Mantar. Evening explore local markets and enjoy traditional Rajasthani dinner.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-day">Day 2: Forts & Palaces</div>
+              <div class="timeline-desc">
+                <p>Morning visit to Amber Fort with optional elephant ride. Afternoon explore Jaigarh Fort and Nahargarh Fort. Evening light and sound show at Amber Fort.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-day">Day 3: Cultural Jaipur</div>
+              <div class="timeline-desc">
+                <p>Morning visit to Albert Hall Museum and Galtaji Temple. Afternoon block printing workshop and puppet show. Evening folk dance performance with dinner.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-day">Day 4: Departure</div>
+              <div class="timeline-desc">
+                <p>Morning shopping at local bazaars for handicrafts and jewelry. Afternoon check-out and departure with unforgettable memories.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="inclusions" class="tab-content" role="tabpanel" aria-labelledby="tab-inclusions">
+        <div class="inclusions-grid">
+          <div class="inclusion-card">
+            <div class="inclusion-icon">
+              <i class="fas fa-hotel"></i>
+            </div>
+            <h3>Accommodation</h3>
+            <p>3 nights in a heritage haveli or palace hotel with traditional decor</p>
+          </div>
+          
+          <div class="inclusion-card">
+            <div class="inclusion-icon">
+              <i class="fas fa-utensils"></i>
+            </div>
+            <h3>Meals</h3>
+            <p>Daily breakfast and 2 special dinners featuring Rajasthani cuisine</p>
+          </div>
+          
+          <div class="inclusion-card">
+            <div class="inclusion-icon">
+              <i class="fas fa-car"></i>
+            </div>
+            <h3>Transport</h3>
+            <p>All transfers and sightseeing in private AC vehicles</p>
+          </div>
+          
+          <div class="inclusion-card">
+            <div class="inclusion-icon">
+              <i class="fas fa-ticket-alt"></i>
+            </div>
+            <h3>Experiences</h3>
+            <p>All entry fees, guided tours, and cultural performances</p>
+          </div>
+          
+          <div class="inclusion-card">
+            <div class="inclusion-icon">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <h3>Guide</h3>
+            <p>Expert local guide for all heritage site visits</p>
+          </div>
+          
+          <div class="inclusion-card">
+            <div class="inclusion-icon">
+              <i class="fas fa-headset"></i>
+            </div>
+            <h3>Support</h3>
+            <p>24/7 local support during your stay in Jaipur</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="reviews" class="tab-content" role="tabpanel" aria-labelledby="tab-reviews">
+        <div class="reviews-container">
+          <div class="review-card">
+            <div class="review-author">Priya Desai</div>
+            <div class="review-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="review-text">
+              "The Royal Jaipur Experience exceeded all expectations! Our heritage hotel was stunning, and the guides brought Jaipur's history to life. The Amber Fort at sunset was magical, and the Rajasthani dinner with folk dances was unforgettable."
+            </div>
+          </div>
+          
+          <div class="review-card">
+            <div class="review-author">Rahul & Anjali</div>
+            <div class="review-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+            <div class="review-text">
+              "Perfect anniversary trip! The heritage stay made us feel like royalty, and the curated experiences (especially the block printing workshop) gave us authentic insights into Jaipur's culture. Highly recommend the elephant ride upgrade!"
+            </div>
+          </div>
+          
+          <div class="review-card">
+            <div class="review-author">International Traveler</div>
+            <div class="review-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="review-text">
+              "As a solo traveler, I felt completely safe and immersed in Jaipur's vibrant culture. The guides were knowledgeable and helped me navigate the bazaars. The light and sound show at Amber Fort was a highlight - don't miss it!"
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Buttons -->
+    <div class="cta-buttons">
+      <a href="index.html" class="btn btn-back">
+        <i class="fas fa-arrow-left"></i> Explore More Packages
+      </a>
+      <a href="booking.html?package=jaipur" class="btn btn-book">
+        <i class="fas fa-calendar-check"></i> Book Now
+      </a>
+    </div>
+  </div>
+
+  <!-- Floating Booking Widget -->
+  <div class="floating-widget">
+    <div class="floating-price">₹8,999/-</div>
+    <button class="floating-btn">
+      <i class="fas fa-lock"></i> Instant Booking
+    </button>
+  </div>
+
+  <script>
+    // Enhanced 3D Carousel
+    const carousel = document.querySelector('.carousel');
+    const items = document.querySelectorAll('.carousel-item');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const indicators = document.querySelectorAll('.indicator');
+    let currentIndex = 0;
+    const itemCount = items.length;
+
+    function updateCarousel() {
+      items.forEach((item, index) => {
+        item.classList.remove('active', 'prev', 'next');
+        
+        if (index === currentIndex) {
+          item.classList.add('active');
+        } else if (index === (currentIndex - 1 + itemCount) % itemCount) {
+          item.classList.add('prev');
+        } else if (index === (currentIndex + 1) % itemCount) {
+          item.classList.add('next');
+        }
+      });
+      
+      indicators.forEach((indicator, index) => {
+        indicator.classList.toggle('active', index === currentIndex);
+      });
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % itemCount;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + itemCount) % itemCount;
+      updateCarousel();
+    }
+
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+
+    indicators.forEach((indicator, index) => {
+      indicator.addEventListener('click', () => {
+        currentIndex = index;
+        updateCarousel();
+      });
+    });
+
+    // Auto-rotate carousel
+    let carouselInterval = setInterval(nextSlide, 5000);
+
+    carousel.addEventListener('mouseenter', () => {
+      clearInterval(carouselInterval);
+    });
+
+    carousel.addEventListener('mouseleave', () => {
+      carouselInterval = setInterval(nextSlide, 5000);
+    });
+
+    // Tab Functionality
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('aria-controls');
+        
+        // Update buttons
+        tabBtns.forEach(tabBtn => {
+          tabBtn.classList.remove('active');
+          tabBtn.setAttribute('aria-selected', 'false');
+          tabBtn.setAttribute('tabindex', '-1');
+        });
+        
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        btn.setAttribute('tabindex', '0');
+        
+        // Update contents
+        tabContents.forEach(content => {
+          content.classList.remove('active');
+        });
+        
+        document.getElementById(target).classList.add('active');
+      });
+    });
+
+    // Floating Widget Animation
+    document.addEventListener('scroll', () => {
+      const floatingWidget = document.querySelector('.floating-widget');
+      const scrollPosition = window.scrollY;
+      
+      if (scrollPosition > 300) {
+        floatingWidget.style.transform = 'translateY(0)';
+        floatingWidget.style.opacity = '1';
+      } else {
+        floatingWidget.style.transform = 'translateY(20px)';
+        floatingWidget.style.opacity = '0';
+      }
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>

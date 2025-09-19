@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Booking Confirmation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      padding: 2rem;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .confirmation {
+      background: #ffffffdd;
+      padding: 3rem 3.5rem;
+      border-radius: 15px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      max-width: 450px;
+      width: 100%;
+      text-align: center;
+      animation: fadeInUp 0.8s ease forwards;
+      position: relative;
+    }
+
+    h1 {
+      color: #27ae60;
+      font-size: 2.75rem;
+      margin-bottom: 0.5rem;
+      user-select: none;
+      animation: bounceIn 0.7s ease;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #34495e;
+      margin: 0.6rem 0;
+      line-height: 1.5;
+    }
+
+    strong {
+      color: #2980b9;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 1.8rem;
+      text-decoration: none;
+      background-color: #2980b9;
+      color: white;
+      padding: 0.65rem 1.6rem;
+      border-radius: 30px;
+      font-weight: 600;
+      box-shadow: 0 5px 15px rgba(41, 128, 185, 0.4);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+
+    a:hover {
+      background-color: #1c5980;
+      box-shadow: 0 7px 20px rgba(28, 89, 128, 0.6);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounceIn {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-20px);
+      }
+      60% {
+        transform: translateY(-10px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="confirmation">
+    <h1>🎉 Booking Confirmed!</h1>
+    <p id="greeting"></p>
+    <p>Thank you for booking the <strong id="package-name"></strong>.</p>
+    <p>Your check-in date is <strong id="check-in-date"></strong>.</p>
+    <p>The total amount paid is <strong id="total-amount"></strong>.</p>
+    <p>We wish you a wonderful trip! 😊</p>
+    <a href="index.html">Return to Home</a>
+  </div>
+
+  <script>
+    function getQueryParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param);
+    }
+
+    document.getElementById('greeting').textContent = `Hello, ${getQueryParam('firstName') || 'Guest'}!`;
+    document.getElementById('package-name').textContent = decodeURIComponent(getQueryParam('packageName') || '');
+    document.getElementById('check-in-date').textContent = decodeURIComponent(getQueryParam('checkIn') || '');
+    document.getElementById('total-amount').textContent = decodeURIComponent(getQueryParam('totalAmount') || '');
+  </script>
+</body>
+</html>

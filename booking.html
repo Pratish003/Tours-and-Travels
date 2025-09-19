@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Complete Booking - Travel.com</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #3498db;
+      --primary-dark: #2980b9;
+      --secondary: #e74c3c;
+      --light: #f9f9f9;
+      --dark: #333;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background-color: #f5f7fa;
+      color: var(--dark);
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .booking-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .booking-header h1 {
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .booking-header p {
+      color: #666;
+    }
+
+    .booking-form {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #555;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    .package-display,
+    .add-ons {
+      background: #f0f8ff;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border: 1px solid #d1e3fa;
+    }
+
+    .package-display h3,
+    .add-ons h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .package-item,
+    .add-on-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .add-on-item:last-child,
+    .package-item:last-child {
+      border-bottom: none;
+    }
+
+    .add-on-item label {
+      cursor: pointer;
+    }
+
+    .price {
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      transition: background 0.3s;
+      width: 100%;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .secure-booking {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .payment-methods {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .payment-methods img {
+      height: 25px;
+    }
+
+    .total-summary {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .total-summary h3 {
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .total-amount {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .breakdown {
+      font-size: 12px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    /* Spinner style */
+    .btn.loading {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .btn.loading::after {
+      content: " ⏳ Processing...";
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="booking-header">
+      <h1>Complete Your Booking</h1>
+      <p>Please fill in your details to confirm your reservation</p>
+    </div>
+
+    <form class="booking-form" action="process_booking.php" method="POST" onsubmit="handleSubmit(event)">
+
+      <!-- Traveler Info -->
+      <h2>Traveler Information</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="first-name">First Name*</label>
+          <input type="text" id="first-name" name="first-name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="last-name">Last Name*</label>
+          <input type="text" id="last-name" name="last-name" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address*</label>
+        <input type="email" id="email" name="email" required placeholder="yourname@gmail.com"
+          pattern="[a-zA-Z0-9._%+-]+@gmail\.com" title="Only @gmail.com addresses are allowed">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number*</label>
+        <input type="tel" id="phone" name="phone" required placeholder="10-digit number"
+          pattern="[0-9]{10}" maxlength="10" title="Enter a valid 10-digit phone number">
+      </div>
+
+      <div class="form-group">
+        <label for="aadhaar">Aadhaar Number*</label>
+        <input type="text" id="aadhaar" name="aadhaar" required placeholder="12-digit Aadhaar number"
+          pattern="[0-9]{12}" maxlength="12" title="Enter a valid 12-digit Aadhaar number">
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address</label>
+        <textarea id="address" name="address" rows="3"></textarea>
+      </div>
+
+      <!-- Travel Details -->
+      <h2>Travel Details</h2>
+
+      <div class="form-group">
+        <label for="check-in">Check-in Date*</label>
+        <input type="date" id="check-in" name="check-in" required>
+      </div>
+
+      <div class="form-group">
+        <label for="guests">Number of Guests*</label>
+        <select id="guests" name="guests" required>
+          <option value="">Select</option>
+          <option value="1">1 Adult</option>
+          <option value="2">2 Adults</option>
+          <option value="3">3 Adults</option>
+          <option value="4">4 Adults</option>
+          <option value="family">Family (2 Adults + 2 Children)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="special-requests">Special Requests</label>
+        <textarea id="special-requests" name="special-requests" rows="3" placeholder="Dietary requirements, accessibility needs, etc."></textarea>
+      </div>
+
+      <!-- Package Info -->
+      <div class="package-display">
+        <h3><i class="fas fa-suitcase"></i> Your Package</h3>
+        <div class="package-item">
+          <span id="display-package-name">Package Name</span>
+          <span class="price" id="display-package-price">₹0</span>
+        </div>
+        <div class="package-item">
+          <span>Duration:</span>
+          <span id="display-package-duration">0 Days / 0 Nights</span>
+        </div>
+      </div>
+
+      <!-- Add-ons -->
+      <div class="add-ons">
+        <h3><i class="fas fa-plus-circle"></i> Enhance Your Stay</h3>
+        <div class="add-on-item">
+          <label>
+            <input type="checkbox" name="airport-transfer" class="add-on" data-price="1200"> Airport Transfer
+          </label>
+          <span class="price">+ ₹1,200</span>
+        </div>
+
+        <div class="add-on-item">
+          <label>
+            <input type="checkbox" name="guided-tour" class="add-on" data-price="800"> Daily Guided Tour
+          </label>
+          <span class="price">+ ₹800/day</span>
+        </div>
+
+        <div class="add-on-item">
+          <label>
+            <input type="checkbox" name="travel-insurance" class="add-on" data-price="499"> Travel Insurance
+          </label>
+          <span class="price">+ ₹499</span>
+        </div>
+      </div>
+
+      <!-- Total -->
+      <div class="total-summary">
+        <h3>Total Amount:</h3>
+        <div>
+          <div class="total-amount" id="total-amount">₹0</div>
+          <div class="breakdown" id="breakdown">Base price for 1 guest</div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn" id="submit-btn">Complete Booking</button>
+       <input type="hidden" name="package-name" id="hidden-package-name">
+         <input type="hidden" name="package-duration" id="hidden-package-duration">
+          <input type="hidden" name="total-amount" id="hidden-total-amount">
+
+      <div class="secure-booking">
+        <p><i class="fas fa-lock"></i> Your information is secure</p>
+        <div class="payment-methods">
+          <img src="https://cdn-icons-png.flaticon.com/512/196/196566.png" alt="Visa">
+          <img src="https://cdn-icons-png.flaticon.com/512/196/196561.png" alt="Mastercard">
+          <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="PayPal">
+          <img src="https://razorpay.com/build/browser/static/logo.6a14fbe6.svg" alt="Razorpay" width="80">
+        </div>
+      </div>
+    </form>
+  </div>
+
+<script>
+  const packages = {
+    manali: { name: 'Manali Package', duration: '5 Days / 4 Nights', price: 12999 },
+    goa: { name: 'Goa Package', duration: '5 Days / 4 Nights', price: 9999 },
+    delhi: { name: 'Delhi Package', duration: '4 Days / 3 Nights', price: 7999 },
+    jaipur: { name: 'Jaipur Package', duration: '4 Days / 3 Nights', price: 8999 },
+    kerala: { name: 'Kerala Package', duration: '5 Days / 4 Nights', price: 10999 },
+    darjeeling: { name: 'Darjeeling Package', duration: '4 Days / 3 Nights', price: 9499 }
+  };
+
+  function formatINR(amount) {
+    return '₹' + parseInt(amount).toLocaleString('en-IN');
+  }
+
+  function updateTotal() {
+    const packagePrice = parseInt(document.getElementById('package-price')?.value) || 0;
+    const guests = document.getElementById('guests').value;
+    const addOns = document.querySelectorAll('.add-on:checked');
+
+    let guestMultiplier = 1;
+    let guestText = "1 guest";
+
+    if (guests === "family") {
+      guestMultiplier = 3;  // 2 adults + 2 children = 4 guests
+      guestText = "Family (2 adults + 2 children)";
+    } else if (guests) {
+      guestMultiplier = parseInt(guests);
+      guestText = `${guestMultiplier} guest${guestMultiplier > 1 ? 's' : ''}`;
+    }
+
+    let basePrice = packagePrice * guestMultiplier;
+
+    let addOnsTotal = 0;
+    addOns.forEach(addOn => {
+      addOnsTotal += parseInt(addOn.dataset.price);
+    });
+
+    // Total amount without taxes
+    const total = basePrice + addOnsTotal;
+
+    // Update visible totals
+    document.getElementById('total-amount').textContent = formatINR(total);
+
+    let breakdownText = `Base price (${guestText}): ${formatINR(basePrice)}`;
+    if (addOnsTotal > 0) {
+      breakdownText += ` | Add-ons: ${formatINR(addOnsTotal)}`;
+    }
+    document.getElementById('breakdown').textContent = breakdownText;
+
+    // Set hidden inputs for form submission
+    document.getElementById('hidden-package-name').value = document.getElementById('display-package-name').textContent;
+    document.getElementById('hidden-package-duration').value = document.getElementById('display-package-duration').textContent;
+    document.getElementById('hidden-total-amount').value = total;
+  }
+
+  function handleSubmit(event) {
+    const btn = document.getElementById('submit-btn');
+    btn.classList.add('loading');
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const params = new URLSearchParams(window.location.search);
+    const packageId = params.get('package') || 'manali';
+    const pkg = packages[packageId.toLowerCase()] || packages['manali'];
+
+    // Create hidden input elements for package data to read package price in JS
+    let packagePriceInput = document.getElementById('package-price');
+    if (!packagePriceInput) {
+      packagePriceInput = document.createElement('input');
+      packagePriceInput.type = 'hidden';
+      packagePriceInput.id = 'package-price';
+      document.querySelector('form.booking-form').appendChild(packagePriceInput);
+    }
+    packagePriceInput.value = pkg.price;
+
+    document.getElementById('display-package-name').textContent = pkg.name;
+    document.getElementById('display-package-price').textContent = formatINR(pkg.price);
+    document.getElementById('display-package-duration').textContent = pkg.duration;
+
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('check-in').min = today;
+
+    updateTotal();
+
+    document.getElementById('guests').addEventListener('change', updateTotal);
+    document.querySelectorAll('.add-on').forEach(addOn => {
+      addOn.addEventListener('change', updateTotal);
+    });
+  });
+</script>
+
+</body>
+</html>
